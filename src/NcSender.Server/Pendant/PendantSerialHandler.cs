@@ -276,6 +276,7 @@ public class PendantSerialHandler : IAsyncDisposable
             return;
 
         var json = JsonSerializer.Serialize(message, typeInfo);
+        _logger.LogInformation(json);
         await SendRawAsync(json);
     }
 
