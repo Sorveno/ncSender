@@ -318,7 +318,7 @@ public class PendantManager : IPendantManager
         //}
 
         // Send license to pendant via USB serial
-        var licenseData = "{license data}";
+        var licenseData = JsonDocument.Parse(activationText).RootElement;
         await _serialHandler.SendMessageAsync(
             new PendantTypeDataMsg($"plugin:{PendantPluginId}:license-data", licenseData),
             PendantJsonContext.Default.PendantTypeDataMsg);
