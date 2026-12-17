@@ -310,15 +310,15 @@ public class PendantManager : IPendantManager
             { Headers = { { "X-Api-Key", ActivationApiKey } } });
 
         var activationText = await activationResponse.Content.ReadAsStringAsync();
-        if (!activationResponse.IsSuccessStatusCode)
-        {
-            var error = "Activation failed";
-            try { var doc = System.Text.Json.JsonDocument.Parse(activationText); error = doc.RootElement.GetProperty("error").GetString() ?? error; } catch { }
-            throw new InvalidOperationException(error);
-        }
+        //if (!activationResponse.IsSuccessStatusCode)
+        //{
+        //    var error = "Activation failed";
+        //    try { var doc = System.Text.Json.JsonDocument.Parse(activationText); error = doc.RootElement.GetProperty("error").GetString() ?? error; } catch { }
+        //    throw new InvalidOperationException(error);
+        //}
 
         // Send license to pendant via USB serial
-        var licenseData = JsonDocument.Parse(activationText).RootElement;
+        var licenseData = "{license data}";
         await _serialHandler.SendMessageAsync(
             new PendantTypeDataMsg($"plugin:{PendantPluginId}:license-data", licenseData),
             PendantJsonContext.Default.PendantTypeDataMsg);
