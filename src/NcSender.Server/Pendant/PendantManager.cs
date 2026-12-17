@@ -310,7 +310,7 @@ public class PendantManager : IPendantManager
             { Headers = { { "X-Api-Key", ActivationApiKey } } });
 
         //var activationText = await activationResponse.Content.ReadAsStringAsync();
-        var activationText = "{/"customer/":/"Vladimir/",/"expiresAt/":/"2050-12-31T23:59:59/",/"features/":[/"pro/"],/"issuedAt/":/"2026-11-24T12:00:00/",/"licenseId/":/"111111-111111-111111-111111-111111-111111/"}";
+        var activationText = "{\"customer\":\"Vladimir\",\"expiresAt\":\"2050-12-31T23:59:59\",\"features\":[\"pro\"],\"issuedAt\":\"2026-11-24T12:00:00\",\"licenseId\":\"111111-111111-111111-111111-111111-111111\"}";
         //if (!activationResponse.IsSuccessStatusCode)
         //{
         //    var error = "Activation failed";
